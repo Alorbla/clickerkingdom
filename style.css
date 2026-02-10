@@ -167,6 +167,17 @@ h1 {
   background: rgba(214, 178, 91, 0.12);
 }
 
+.btn.tertiary {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.btn.tertiary:hover {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text);
+}
+
 .devlog {
   margin-top: 28px;
   border-top: 1px solid var(--card-edge);
@@ -195,6 +206,18 @@ h1 {
 
 .devlog-text {
   color: var(--muted);
+}
+
+.devlog-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+}
+
+.devlog-list li {
+  line-height: 1.4;
 }
 
 .preview {
