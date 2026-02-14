@@ -1,105 +1,281 @@
-﻿<!--
-HOSTING (GitHub Pages):
-1) Push this folder to GitHub.
-2) In repo Settings > Pages, set Source to "Deploy from a branch" and pick your default branch / root.
-3) Save, then wait for the published URL.
--->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ClickerKingdom — Indie Idle Game</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clicker Empire: Rise of Infinity</title>
+  <meta name="description" content="Official one-page site for Clicker Empire: Rise of Infinity. Play v0.4.2 in browser and explore the latest features." />
+  <style>
+    :root {
+      --bg-top: #f9efe1;
+      --bg-bottom: #f2d0a4;
+      --panel: #fff9ef;
+      --text: #2a1d10;
+      --accent: #b25a1e;
+      --accent-soft: #e88d3f;
+      --line: #d9ba8f;
+      --shadow: rgba(82, 45, 15, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 1rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: rise 0.8s ease-out;
+    }
+
+    .hero-logo {
+      display: block;
+      width: min(840px, 100%);
+      margin: 0 auto 1rem;
+      filter: drop-shadow(0 10px 24px var(--shadow));
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      margin: 0.7rem auto 0;
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px var(--shadow);
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h2 {
+      margin: 0.2rem 0 0.8rem;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .embed-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111;
+      aspect-ratio: 16 / 9;
+    }
+
+    .embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .embed-help {
+      margin: 0.8rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid #8d4315;
+      background: linear-gradient(180deg, #d87b2e 0%, #b25a1e 100%);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .meta {
+      display: grid;
+      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 0.8rem;
+    }
+
+    .meta-item {
+      padding: 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      color: #8a4a1e;
+      margin-bottom: 0.35rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .features {
+      margin: 0;
+      padding-left: 1.1rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1.1rem;
+      border-top: 2px solid var(--line);
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .company-logo {
+      width: 130px;
+      max-width: 38vw;
+      height: auto;
+    }
+
+    .credit {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(1120px, calc(100% - 1rem));
+        padding-top: 1.2rem;
+      }
+
+      .card {
+        border-radius: 16px;
+      }
+
+      .gallery img {
+        height: 160px;
+      }
+    }
+  </style>
 </head>
 <body>
   <main class="page">
-    <article class="card">
-      <!-- Replace with your big game logo if needed: assets/images/game_logo.png -->
-      <img class="hero-logo" src="assets/images/game_logo.png" alt="ClickerKingdom logo" />
+    <header class="hero">
+      <img class="hero-logo" src="assets/images/Game_Logo.png" alt="Clicker Empire game logo" />
+      <h1>Clicker Empire: Rise of Infinity</h1>
+      <p>
+        Build, automate, optimize, and expand your empire through an ever-growing idle progression loop.
+        Start with manual clicks, unlock powerful buildings, and push your civilization to infinity.
+      </p>
+    </header>
 
-      <header class="header">
-        <!-- Replace this icon later: assets/images/icon.png -->
-        <img class="game-icon" src="assets/images/icon.png" alt="Game icon" />
-        <div>
-          <h1>ClickerKingdom</h1>
-          <p class="tagline">A cozy idle clicker about building your kingdom.</p>
-        </div>
-      </header>
+    <section class="card" id="play">
+      <h2>Play v0.4.2</h2>
+      <div class="embed-wrap">
+        <iframe
+          frameborder="0"
+          src="https://itch.io/embed-upload/16477579?color=333333"
+          allowfullscreen
+          width="1300"
+          height="760"
+          title="Clicker Empire: Rise of Infinity v0.4.2"
+        >
+          <a href="https://alorbla.itch.io/clickerempire">Play Clicker Empire: Rise of Infinity v0.4.2 on itch.io</a>
+        </iframe>
+      </div>
+      <p class="embed-help">
+        If your browser blocks the embedded frame, launch the game directly on itch.io.
+      </p>
+      <a class="cta" href="https://alorbla.itch.io/clickerempire" target="_blank" rel="noopener noreferrer">Open on itch.io</a>
 
-      <section class="main">
-        <!-- Replace this screenshot later: assets/images/curent_state.png -->
-        <img class="screenshot" src="assets/images/curent_state.png" alt="Gameplay screenshot" />
-        <p class="screenshot-caption">Current state — in-engine view of the core loop and UI.</p>
+      <div class="meta">
+        <article class="meta-item">
+          <strong>Version</strong>
+          <span>Playable build: v0.4.2</span>
+        </article>
+        <article class="meta-item">
+          <strong>Genre</strong>
+          <span>Idle / Incremental / Resource Management</span>
+        </article>
+        <article class="meta-item">
+          <strong>Core Loop</strong>
+          <span>Click -> Build -> Upgrade -> Automate -> Expand</span>
+        </article>
+      </div>
+    </section>
 
-        <ul class="features">
-          <li>Build farms, markets, and mines</li>
-          <li>Watch resources grow over time</li>
-          <li>Simple cozy strategy</li>
-          <li>Pixel/isometric medieval vibe</li>
-        </ul>
+    <section class="card" id="features">
+      <h2>Highlights</h2>
+      <ul class="features">
+        <li>Finite resource nodes with depletion and regeneration.</li>
+        <li>Building placement and production automation.</li>
+        <li>TownHall-centered build panel and cleaner navigation flow.</li>
+        <li>Upgrades, economy tuning, and progression systems in active development.</li>
+      </ul>
+    </section>
 
-        <div class="description">
-          <h2>Click, automate, and grow your kingdom.</h2>
-          <p>ClickerKingdom is a cozy idle clicker and resource management game where you turn a small settlement into a thriving kingdom. Start by manually gathering wood, stone, food, and gold, then build farms, mines, and markets to automate production and optimize growth.</p>
-          <p>Upgrade your buildings, unlock new tiers, and balance efficiency as your village evolves into a powerful civilization. Whether you actively click or let your systems run, progress is always happening.</p>
-          <p>Perfect for players who enjoy calm strategy, satisfying progression, and watching numbers grow over time.</p>
-        </div>
-      </section>
+    <section class="card" id="gallery">
+      <h2>Game Screens</h2>
+      <div class="gallery">
+        <img src="assets/images/first_day.png" alt="Early gameplay screenshot" />
+        <img src="assets/images/second_day.png" alt="Mid development gameplay screenshot" />
+        <img src="assets/images/third_day.png" alt="Late development gameplay screenshot" />
+        <img src="assets/images/curent_state.png" alt="Current gameplay state" />
+      </div>
+    </section>
 
-      <section class="cta">
-        <a class="btn primary" href="assets/download/ClickerKingdom_preview_v.0.2.zip" download>Download</a>
-        <a class="btn tertiary" href="assets/download/ClickerKingdom_preview_v.0.0.1.zip" download>Download previous version</a>
-        <a class="btn secondary" href="#devlog">Devlog</a>
-      </section>
-
-      <section id="devlog" class="devlog">
-        <h2>Devlog</h2>
-        <div class="devlog-entry">
-          <div class="devlog-date">2026-02-10</div>
-          <div class="devlog-text">
-            Patch Notes v0.2
-            <ul class="devlog-list">
-              <li>UI Toolkit HUD stabilized for builds (runtime template loading + ResourceManager late-binding).</li>
-              <li>Build menu + inspector UX adjustments (Town Hall title, inspector full height, close-only behavior).</li>
-              <li>Manual click upgrades via Workshop building.</li>
-              <li>Build menu filtering and ordering fixed; one-build-per-type handled at runtime only.</li>
-              <li>Iso sorting improvements (TownHall sorting group, SortByRoot fix).</li>
-              <li>Large number formatting across UI and floating text (K/M/B/T).</li>
-            </ul>
-          </div>
-        </div>
-        <div class="devlog-entry">
-          <div class="devlog-date">2026-02-05</div>
-          <div class="devlog-text">Prototype scene updated with new build menu and auto production.</div>
-        </div>
-        <div class="devlog-entry">
-          <div class="devlog-date">2026-02-03</div>
-          <div class="devlog-text">Core resource system and clickable nodes implemented.</div>
-        </div>
-        <div class="devlog-entry">
-          <div class="devlog-date">2026-02-01</div>
-          <div class="devlog-text">Initial concept pass for the kingdom loop and progression tiers.</div>
-        </div>
-      </section>
-
-      <section class="preview">
-        <h2>Development Preview</h2>
-        <div class="preview-grid">
-          <img src="assets/images/first_day.png" alt="Development preview day 1" />
-          <img src="assets/images/second_day.png" alt="Development preview day 2" />
-          <img src="assets/images/third_day.png" alt="Development preview day 3" />
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="footer-text">Made with Unity • Indie Dev Preview</div>
-        <div class="footer-text">Alolab feat Codex[OpenAI] (c) 2026</div>
-        <div class="company">
-          <img src="assets/images/company_logo.png" alt="Alolab logo" />
-        </div>
-      </footer>
-    </article>
+    <footer>
+      <img class="company-logo" src="assets/images/company_logo.png" alt="Alolab logo" />
+      <div class="credit">Made by Alolab ft. Codex</div>
+    </footer>
   </main>
 </body>
 </html>
